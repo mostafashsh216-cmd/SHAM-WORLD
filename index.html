@@ -123,6 +123,22 @@ function toggleVehicle(){
  document.getElementById('message').textContent=
  driving?'انطلق في شوارع دير عطية!':'خرجت من السيارة';
 }
+ function movePlayer(direction){
+  const player = document.getElementById('player');
+  const step = 20;
+
+  if(direction === 'up')
+    player.style.top = (player.offsetTop - step) + 'px';
+
+  if(direction === 'down')
+    player.style.top = (player.offsetTop + step) + 'px';
+
+  if(direction === 'left')
+    player.style.left = (player.offsetLeft - step) + 'px';
+
+  if(direction === 'right')
+    player.style.left = (player.offsetLeft + step) + 'px';
+ }
 </script>
 </body>
 </html>
