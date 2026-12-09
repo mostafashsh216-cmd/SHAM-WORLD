@@ -6,20 +6,25 @@
 <title>SHAM WORLD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#182b25;color:white;font-family:Arial;text-align:center}
-header{padding:20px;background:#101b18}
-h1{color:#e8c46a;margin:5px}
-.scene{height:65vh;min-height:350px;position:relative;overflow:hidden;background:linear-gradient(#72b5d0 0 48%,#b6aa83 48% 63%,#555b50 63%)}
-.mountain{position:absolute;bottom:38%;width:100%;height:100px;background:#66776c;clip-path:polygon(0 100%,20% 15%,38% 80%,60% 0,82% 85%,100% 25%,100% 100%)}
-.road{position:absolute;bottom:0;height:30%;width:100%;background:#373b3a}
-.line{position:absolute;bottom:13%;left:0;width:100%;border-top:4px dashed white}
-.house{position:absolute;bottom:30%;font-size:65px}
-.h1{right:8%}.h2{left:12%}.h3{right:43%}
-.player{position:absolute;bottom:30%;left:48%;font-size:42px}
-.car{position:absolute;bottom:5%;left:45%;font-size:48px}
-.panel{padding:15px}
-button{border:0;border-radius:12px;padding:13px 19px;margin:5px;background:#d8b45c;color:#17251e;font-weight:bold;font-size:16px}
-#message{color:#e8c46a}
+body{margin:0;background:#18251f;color:white;font-family:Arial;text-align:center}
+header{padding:12px;background:#101914}
+h1{margin:4px;color:#e8c46a}
+#world{height:65vh;min-height:420px;position:relative;overflow:hidden;background:#9ac7d0}
+.sky{position:absolute;inset:0 0 48%;background:linear-gradient(#73b8d2,#d8e5d0)}
+.mountain{position:absolute;bottom:48%;width:100%;height:100px;background:#82917b;clip-path:polygon(0 100%,15% 20%,30% 85%,52% 5%,70% 80%,88% 15%,100% 90%,100% 100%)}
+.ground{position:absolute;inset:52% 0 0;background:#87916c}
+.road{position:absolute;bottom:0;left:0;width:100%;height:34%;background:#454847}
+.road:after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:4px dashed #eee}
+.building{position:absolute;bottom:33%;font-size:62px}
+.b1{right:4%}.b2{right:37%}.b3{left:5%}.b4{left:38%}
+.tree{position:absolute;bottom:34%;font-size:38px}
+.t1{right:25%}.t2{left:24%}
+#player,#car{position:absolute;bottom:12%;left:48%;font-size:42px;transition:left .12s}
+#car{font-size:48px}
+#hud{padding:10px}
+button{border:0;border-radius:12px;padding:13px;margin:4px;background:#d8b45c;color:#17251e;font-weight:bold;font-size:16px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap}
+#status{color:#e8c46a}
 </style>
 </head>
 <body>
@@ -27,33 +32,46 @@ button{border:0;border-radius:12px;padding:13px 19px;margin:5px;background:#d8b4
 <h1>🇸🇾 SHAM WORLD</h1>
 <p>الحياة تبدأ من الشام</p>
 </header>
-<div class="scene">
+<div id="world">
+<div class="sky"></div>
 <div class="mountain"></div>
-<div class="house h1">🏠</div>
-<div class="house h2">🏡</div>
-<div class="house h3">🏘️</div>
-<div class="player" id="player">🧍</div>
-<div class="car" id="car" hidden>🚗</div>
+<div class="ground"></div>
+<div class="building b1">🏠</div>
+<div class="building b2">🏪</div>
+<div class="building b3">🏡</div>
+<div class="building b4">🏢</div>
+<div class="tree t1">🌳</div>
+<div class="tree t2">🌲</div>
+<div class="road"></div>
+<div id="player">🧍</div>
+<div id="car" hidden>🚗</div>
 </div>
-<div class="panel">
-<h3 id="mode">أنت الآن تتجول في المدينة</h3>
+<div id="hud">
+<h3 id="status">تتجول في شوارع الشام</h3>
+<div class="controls">
 <button onclick="move(-1)">⬅️ يسار</button>
 <button onclick="move(1)">يمين ➡️</button>
-<button onclick="toggle()">🚗 دخول السيارة / خروج</button>
-<p id="message">مرحباً بك في SHAM WORLD</p>
+<button onclick="toggleVehicle()">🚗 دخول / خروج السيارة</button>
+</div>
+<p id="message">أهلاً بك في عالم الشام!</p>
 </div>
 <script>
-let x=48,driving=false;
-function move(n){
-x=Math.max(3,Math.min(90,x+n*4));
-document.getElementById(driving?'car':'player').style.left=x+'%';
+let position=48;
+let driving=false;
+function move(direction){
+ position=Math.max(3,Math.min(90,position+direction*4));
+ document.getElementById(driving?'car':'player').style.left=position+'%';
 }
-function toggle(){
-driving=!driving;
-document.getElementById('player').hidden=driving;
-document.getElementById('car').hidden=!driving;
-document.getElementById('mode').textContent=driving?'أنت تقود السيارة':'أنت تتجول في المدينة';
+function toggleVehicle(){
+ driving=!driving;
+ document.getElementById('player').hidden=driving;
+ document.getElementById('car').hidden=!driving;
+ document.getElementById('status').textContent=
+ driving?'أنت تقود السيارة 🚗':'تتجول في شوارع الشام 🧍';
+ document.getElementById('message').textContent=
+ driving?'انطلق واستكشف الطريق!':'خرجت من السيارة';
 }
 </script>
 </body>
 </html>
+
