@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAM WORLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#182b25;color:white;font-family:Arial;text-align:center}
+header{padding:20px;background:#101b18}
+h1{color:#e8c46a;margin:5px}
+.scene{height:65vh;min-height:350px;position:relative;overflow:hidden;background:linear-gradient(#72b5d0 0 48%,#b6aa83 48% 63%,#555b50 63%)}
+.mountain{position:absolute;bottom:38%;width:100%;height:100px;background:#66776c;clip-path:polygon(0 100%,20% 15%,38% 80%,60% 0,82% 85%,100% 25%,100% 100%)}
+.road{position:absolute;bottom:0;height:30%;width:100%;background:#373b3a}
+.line{position:absolute;bottom:13%;left:0;width:100%;border-top:4px dashed white}
+.house{position:absolute;bottom:30%;font-size:65px}
+.h1{right:8%}.h2{left:12%}.h3{right:43%}
+.player{position:absolute;bottom:30%;left:48%;font-size:42px}
+.car{position:absolute;bottom:5%;left:45%;font-size:48px}
+.panel{padding:15px}
+button{border:0;border-radius:12px;padding:13px 19px;margin:5px;background:#d8b45c;color:#17251e;font-weight:bold;font-size:16px}
+#message{color:#e8c46a}
+</style>
+</head>
+<body>
+<header>
+<h1>🇸🇾 SHAM WORLD</h1>
+<p>الحياة تبدأ من الشام</p>
+</header>
+<div class="scene">
+<div class="mountain"></div>
+<div class="house h1">🏠</div>
+<div class="house h2">🏡</div>
+<div class="house h3">🏘️</div>
+<div class="player" id="player">🧍</div>
+<div class="car" id="car" hidden>🚗</div>
+</div>
+<div class="panel">
+<h3 id="mode">أنت الآن تتجول في المدينة</h3>
+<button onclick="move(-1)">⬅️ يسار</button>
+<button onclick="move(1)">يمين ➡️</button>
+<button onclick="toggle()">🚗 دخول السيارة / خروج</button>
+<p id="message">مرحباً بك في SHAM WORLD</p>
+</div>
+<script>
+let x=48,driving=false;
+function move(n){
+x=Math.max(3,Math.min(90,x+n*4));
+document.getElementById(driving?'car':'player').style.left=x+'%';
+}
+function toggle(){
+driving=!driving;
+document.getElementById('player').hidden=driving;
+document.getElementById('car').hidden=!driving;
+document.getElementById('mode').textContent=driving?'أنت تقود السيارة':'أنت تتجول في المدينة';
+}
+</script>
+</body>
+</html>
