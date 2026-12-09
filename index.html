@@ -3,37 +3,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHAM WORLD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#17251e;color:white;font-family:Arial;text-align:center}
-header{background:#101914;padding:12px}
-h1{color:#e8c46a;margin:5px}
-#world{height:65vh;min-height:440px;position:relative;overflow:hidden;background:#9ac7d0}
-.sky{position:absolute;inset:0 0 48%;background:linear-gradient(#70b6d2,#dce6ce)}
-.mountain{position:absolute;bottom:48%;width:100%;height:100px;background:#82917b;clip-path:polygon(0 100%,15% 20%,30% 85%,52% 5%,70% 80%,88% 15%,100% 90%,100% 100%)}
-.ground{position:absolute;inset:52% 0 0;background:#89936e}
-.road{position:absolute;bottom:0;left:0;width:100%;height:34%;background:#454847;z-index:1}
-.road:after{content:"";position:absolute;top:50%;width:100%;border-top:4px dashed white}
-.side-road{position:absolute;top:0;bottom:0;left:12%;width:17%;background:#454847;z-index:1}
-.cross-road{position:absolute;top:57%;left:0;width:100%;height:12%;background:#454847;z-index:1}
-.square{position:absolute;z-index:2;left:34%;top:43%;width:35%;height:19%;background:#c8b995;border:5px solid #eee0bd;border-radius:8px}
-.mosque{position:absolute;top:-48px;left:30%;font-size:48px}
-.shop{position:absolute;top:10px;font-size:30px}
-.s1{right:4%}.s2{left:4%}
-.sign{position:absolute;top:5%;left:30%;right:30%;background:#176b45;border:2px solid #e8c46a;border-radius:8px;padding:8px;font-weight:bold;z-index:3}
-.building{position:absolute;bottom:35%;font-size:55px;z-index:2}
-.b1{right:3%}.b2{right:72%}.b3{left:3%}
-.tree{position:absolute;bottom:36%;font-size:35px;z-index:2}
-.t1{right:29%}.t2{left:30%}
-.bench{position:absolute;top:53%;font-size:24px;z-index:3}
-.bn1{left:38%}.bn2{right:38%}
-#player,#car{position:absolute;bottom:12%;left:48%;font-size:42px;z-index:5;transition:left .12s}
-#car{font-size:48px}
-#hud{padding:10px}
-button{border:0;border-radius:12px;padding:13px;margin:4px;background:#d8b45c;color:#17251e;font-weight:bold;font-size:16px}
+body{margin:0;background:#14251d;color:white;font-family:Arial;text-align:center}
+header{padding:12px;background:#102019}
+h1{margin:4px;color:#e9c66b}
+#world{height:570px;max-height:70vh;min-height:430px;position:relative;overflow:hidden;background:linear-gradient(#82c3d7 0%,#d4e5c7 65%,#82936b 65%)}
+.mountains{position:absolute;bottom:35%;left:0;width:100%;height:140px;background:#788b78;clip-path:polygon(0 100%,12% 35%,25% 90%,45% 5%,63% 90%,82% 20%,100% 100%)}
+.ground{position:absolute;bottom:0;width:100%;height:38%;background:#8d9a70}
+.road{position:absolute;bottom:0;left:0;width:100%;height:25%;background:#505454;z-index:2}
+.road:after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:4px dashed #eee}
+.side-road{position:absolute;top:55%;left:0;width:100%;height:10%;background:#505454;z-index:1}
+.square{position:absolute;z-index:3;left:28%;top:45%;width:44%;height:20%;background:#c9b991;border:5px solid #eee0bd;border-radius:12px;box-shadow:0 5px 10px #53604c}
+.sign{position:absolute;z-index:5;top:5%;left:25%;width:50%;padding:10px;background:#176b45;border:3px solid #e8c46a;border-radius:10px;font-weight:bold}
+.house{position:absolute;bottom:36%;width:100px;height:80px;background:#e7dfc9;border:5px solid #b9aa8c;z-index:3}
+.house:before{content:"";position:absolute;top:-35px;left:-10px;width:105px;height:55px;background:#a94e36;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.door{position:absolute;bottom:0;left:37%;width:25%;height:40px;background:#865c3e;border-radius:8px 8px 0 0}
+.window{position:absolute;top:15px;left:8px;width:22px;height:22px;background:#79b9c9;border:3px solid white}
+.h1{left:4%}.h2{right:4%}
+.shop{position:absolute;bottom:36%;width:95px;height:75px;background:#dfc9a0;border:4px solid #ad9977;z-index:3}
+.shop:before{content:"";position:absolute;top:-18px;left:-4px;width:95px;height:20px;background:#237c78}
+.shop .window{width:65px;height:28px;left:10px;top:24px}
+.s1{left:36%}.s2{right:36%}
+.tree{position:absolute;bottom:36%;z-index:4;font-size:36px}
+.t1{left:23%}.t2{right:23%}
+.mosque{position:absolute;z-index:4;left:43%;top:31%;width:14%;height:90px}
+.mosque-body{position:absolute;bottom:0;width:100%;height:55px;background:#e8d6ad;border:3px solid #b69d69;border-radius:7px 7px 0 0}
+.dome{position:absolute;top:0;left:20%;width:60%;height:34px;background:#d6a93c;border-radius:50% 50% 0 0}
+.minaret{position:absolute;bottom:25px;width:9px;height:78px;background:#e7d7b4;border:2px solid #b99d68}
+.m1{left:-12px}.m2{right:-12px}
+.door-m{position:absolute;bottom:0;left:38%;width:24%;height:28px;background:#806044;border-radius:12px 12px 0 0}
+#player,#car{position:absolute;z-index:8;bottom:10%;left:48%;font-size:38px;transition:left .12s}
+#car{font-size:46px}
+#hud{padding:12px}
 #status{color:#e8c46a}
+button{background:#dfbd62;color:#17251e;border:0;border-radius:12px;padding:13px;margin:4px;font-size:16px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -41,33 +47,31 @@ button{border:0;border-radius:12px;padding:13px;margin:4px;background:#d8b45c;co
 <h1>🇸🇾 SHAM WORLD</h1>
 <p>الحياة تبدأ من الشام</p>
 </header>
-
 <div id="world">
-<div class="sky"></div>
-<div class="mountain"></div>
+<div class="mountains"></div>
 <div class="ground"></div>
-
 <div class="sign">دير عطية 🇸🇾</div>
 
-<div class="building b1">🏠</div>
-<div class="building b2">🏡</div>
-<div class="building b3">🏢</div>
+<div class="house h1"><div class="window"></div><div class="door"></div></div>
+<div class="house h2"><div class="window"></div><div class="door"></div></div>
+
+<div class="shop s1"><div class="window"></div></div>
+<div class="shop s2"><div class="window"></div></div>
 
 <div class="tree t1">🌳</div>
 <div class="tree t2">🌲</div>
 
-<div class="side-road"></div>
-<div class="cross-road"></div>
-
-<div class="square">
-<div class="mosque">🕌</div>
-<div class="shop s1">🏪</div>
-<div class="shop s2">🏬</div>
-<div class="bench bn1">🪑</div>
-<div class="bench bn2">🪑</div>
+<div class="mosque">
+<div class="dome"></div>
+<div class="minaret m1"></div>
+<div class="minaret m2"></div>
+<div class="mosque-body"><div class="door-m"></div></div>
 </div>
 
+<div class="side-road"></div>
+<div class="square"></div>
 <div class="road"></div>
+
 <div id="player">🧍</div>
 <div id="car" hidden>🚗</div>
 </div>
@@ -83,25 +87,18 @@ button{border:0;border-radius:12px;padding:13px;margin:4px;background:#d8b45c;co
 <script>
 let position=48;
 let driving=false;
-
 function move(direction){
-  position=Math.max(3,Math.min(90,position+direction*4));
-  document.getElementById(
-    driving?'car':'player'
-  ).style.left=position+'%';
+ position=Math.max(3,Math.min(90,position+4*direction));
+ document.getElementById(driving?'car':'player').style.left=position+'%';
 }
-
 function toggleVehicle(){
-  driving=!driving;
-
-  document.getElementById('player').hidden=driving;
-  document.getElementById('car').hidden=!driving;
-
-  document.getElementById('status').textContent=
-    driving?'أنت تقود السيارة 🚗':'أنت تتجول في الساحة 🧍';
-
-  document.getElementById('message').textContent=
-    driving?'انطلق واستكشف الطريق!':'خرجت من السيارة';
+ driving=!driving;
+ document.getElementById('player').hidden=driving;
+ document.getElementById('car').hidden=!driving;
+ document.getElementById('status').textContent=
+ driving?'أنت تقود السيارة':'أنت تتجول في الساحة';
+ document.getElementById('message').textContent=
+ driving?'انطلق في شوارع دير عطية!':'خرجت من السيارة';
 }
 </script>
 </body>
