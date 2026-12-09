@@ -14,6 +14,24 @@ h1{margin:4px;color:#e8c46a}
 .mountain{position:absolute;bottom:48%;width:100%;height:100px;background:#82917b;clip-path:polygon(0 100%,15% 20%,30% 85%,52% 5%,70% 80%,88% 15%,100% 90%,100% 100%)}
 .ground{position:absolute;inset:52% 0 0;background:#87916c}
 .road{position:absolute;bottom:0;left:0;width:100%;height:34%;background:#454847}
+ .side-road{
+position:absolute;
+top:0;
+bottom:0;
+left:15%;
+width:18%;
+background:#454847;
+z-index:1;
+}
+.cross-road{
+position:absolute;
+top:48%;
+left:0;
+width:100%;
+height:12%;
+background:#454847;
+z-index:1;
+}
 .road:after{content:"";position:absolute;top:50%;left:0;width:100%;border-top:4px dashed #eee}
 .building{position:absolute;bottom:33%;font-size:62px}
 .b1{right:4%}.b2{right:37%}.b3{left:5%}.b4{left:38%}
