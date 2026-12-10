@@ -144,7 +144,12 @@ function movePlayer(direction){
 
   player.style.position = 'absolute';
   player.style.left = x + 'px';
-  player.style.top = y + 'px';
+ player.style.top = y + 'px';
+
+const world = document.getElementById('world');
+const camera = Math.max(0, x - world.clientWidth / 2);
+
+world.scrollLeft = camera;
 } 
 </script>
 </body>
