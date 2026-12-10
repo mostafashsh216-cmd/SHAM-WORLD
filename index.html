@@ -156,10 +156,16 @@ function movePlayer(direction){
  player.style.top = y + 'px';
 
 const world = document.getElementById('world');
-const camera = Math.max(0, x - world.clientWidth / 2);
+cameraX = Math.max(
+  0,
+  Math.min(
+    x - world.clientWidth / 2,
+    world.scrollWidth - world.clientWidth
+  )
+);
 
-world.scrollLeft = camera;
-} 
+world.scrollLeft = cameraX;
+}
 </script>
 </body>
 </html>
